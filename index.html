@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>司机社git_高清热映|追剧新体验</title>
+    <meta name="description" content="司机社git汇聚全球高分影视剧集，完整剧情解析与幕后花絮一站式呈现。平台同步更新热门大片与经典老片，画质流畅全程无干扰，即刻开启专属追剧之旅。这里不仅有深度剧情剖析，还有演员片场趣闻与导演创作手记，让每一部作品都超出你的期待。欢迎访问观看。">
+    <meta name="keywords" content="司机社git,影视解析,在线追剧,剧集推荐,幕后花絮,高清播放,剧情分析,演员趣闻">
+    <!-- 爬虫索引标签 / 网站图标 / 统计代码 -->
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <style>
+        /* ========== CSS 变量与全局重置 ========== */
+        :root {
+            --primary: #6D28D9;
+            --primary-light: #8B5CF6;
+            --accent: #DB2777;
+            --bg: #0B0F19;
+            --bg-soft: #111827;
+            --card-bg: rgba(31, 41, 55, 0.65);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text: #F9FAFB;
+            --text-light: #9CA3AF;
+            --text-blue: #BFDBFE;
+            --radius: 24px;
+            --radius-pill: 70px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --font-size: 17px;
+            --line-height: 1.9;
+            --nav-height: 66px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* ---------- 粒子背景层 ---------- */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* 滚动进度条 */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-light), var(--accent));
+            z-index: 10000;
+            transition: width 0.15s ease-out;
+        }
+        /* ---------- 顶部导航栏 ---------- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(11, 15, 25, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            z-index: 999;
+            transition: box-shadow 0.3s, background 0.3s;
+        }
+        .navbar.scrolled {
+            background: rgba(11, 15, 25, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 18px;
+            color: #fff;
+            flex-shrink: 0;
+            line-height: 1;
+        }
+        .nav-logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--text);
+        }
+        .nav-menu a::after {
+            content: "";
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-light);
+            transition: width 0.3s;
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        /* ---------- 首屏 Banner ---------- */
+        .banner {
+            min-height: 600px;
+            height: 65vh;
+            background: linear-gradient(135deg, #1E1B4B 0%, #312E81 40%, #4C1D95 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding-top: var(--nav-height);
+            overflow: hidden;
+        }
+        .banner::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, transparent 70%);
+            top: -100px;
+            right: -50px;
+            border-radius: 50%;
+            animation: floatLight 8s ease-in-out infinite alternate;
+        }
+        .banner::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(219, 39, 119, 0.2) 0%, transparent 70%);
+            bottom: -80px;
+            left: 20%;
+            border-radius: 50%;
+            animation: floatLight 10s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes floatLight {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                transform: translateY(-30px) scale(1.15);
+            }
+        }
+        .banner-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        .banner-left {
+            flex: 1;
+            max-width: 520px;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            padding: 6px 18px;
+            font-size: 13px;
+            color: #fff;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+            transition: transform 0.2s;
+            cursor: default;
+        }
+        .banner-tag:hover {
+            transform: translateX(4px);
+        }
+        .banner-tag .arrow {
+            font-size: 14px;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        .banner-tag:hover .arrow {
+            transform: translateX(3px);
+        }
+        .banner-left h1 {
+            font-size: 44px;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+        .banner-left .subtitle {
+            font-size: 16px;
+            color: var(--text-blue);
+            line-height: 1.8;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .banner-tags span {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: #fff;
+            font-weight: 400;
+            backdrop-filter: blur(8px);
+        }
+        .banner-btns {
+            display: flex;
+            gap: 16px;
+        }
+        .btn-primary {
+            padding: 12px 34px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(109, 40, 217, 0.4);
+        }
+        .btn-secondary {
+            padding: 12px 34px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-3px);
+        }
+        /* 显示器窗口 */
+        .banner-right {
+            flex: 1;
+            max-width: 520px;
+        }
+        .monitor-window {
+            background: #131620;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            position: relative;
+        }
+        .monitor-topbar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .monitor-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #FF5F57;
+        }
+        .monitor-dot:nth-child(2) {
+            background: #FEBC2E;
+        }
+        .monitor-dot:nth-child(3) {
+            background: #28C840;
+        }
+        .monitor-address {
+            flex: 1;
+            margin-left: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 0.5px;
+        }
+        .monitor-body {
+            display: flex;
+            padding: 20px;
+            gap: 16px;
+            min-height: 220px;
+        }
+        .monitor-col-left {
+            flex: 0 0 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            padding: 12px 8px;
+        }
+        .monitor-col-left .app-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+            color: #fff;
+        }
+        .monitor-col-left .app-name {
+            font-size: 12px;
+            color: var(--text-light);
+            text-align: center;
+            line-height: 1.3;
+            font-weight: 500;
+        }
+        .monitor-col-mid {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .monitor-col-mid svg {
+            width: 120px;
+            height: 120px;
+        }
+        .monitor-mid-label {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .monitor-col-right {
+            flex: 0 0 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            padding: 12px;
+        }
+        .monitor-data-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .monitor-data-label {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .monitor-data-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+        }
+        .monitor-data-value small {
+            font-size: 11px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+        /* ---------- 通用容器 ---------- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+        section {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-title h2 {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .section-title p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+        .section-divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            margin: 20px auto 0;
+        }
+        /* ---------- 核心优势 ---------- */
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .advantage-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-pill);
+            padding: 36px 28px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            cursor: default;
+        }
+        .advantage-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: rgba(139, 92, 246, 0.3);
+            background: rgba(31, 41, 55, 0.8);
+        }
+        .advantage-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .advantage-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .advantage-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+        /* ---------- 精选视频 ---------- */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .video-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: rgba(139, 92, 246, 0.25);
+        }
+        .video-thumbnail {
+            height: 180px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            overflow: hidden;
+        }
+        .video-thumbnail .category-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+        }
+        .video-thumbnail .play-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 20px;
+            transition: transform 0.3s, background 0.3s;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        .video-card:hover .play-btn {
+            transform: scale(1.1);
+            background: #fff;
+        }
+        .video-duration {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            border-radius: 12px;
+            padding: 2px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            z-index: 2;
+        }
+        .video-info {
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+        .video-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .video-tags .tag-video {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .video-tags .tag {
+            background: rgba(156, 163, 175, 0.15);
+            color: var(--text-light);
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 12px;
+        }
+        /* ---------- 相关资讯 ---------- */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            min-height: 280px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: rgba(139, 92, 246, 0.25);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary-light);
+            margin-bottom: 12px;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 52px;
+            margin-bottom: 10px;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+        .news-link {
+            margin-top: auto;
+            font-size: 14px;
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding-top: 16px;
+            display: inline-block;
+            transition: color 0.2s;
+        }
+        .news-link:hover {
+            color: var(--accent);
+        }
+        /* ---------- FAQ ---------- */
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .faq-item:hover {
+            border-color: rgba(139, 92, 246, 0.25);
+            box-shadow: var(--shadow);
+        }
+        .faq-question {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--primary-light);
+            user-select: none;
+            transition: background 0.2s;
+        }
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .faq-question i {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .faq-question .faq-toggle {
+            margin-left: auto;
+            transition: transform 0.3s;
+        }
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            padding: 0 24px 20px 64px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 600px;
+        }
+        .faq-answer ul {
+            list-style: none;
+        }
+        .faq-answer li {
+            padding: 6px 0;
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+            position: relative;
+            padding-left: 20px;
+        }
+        .faq-answer li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+        /* ---------- 评论模块 ---------- */
+        .comment-wrapper {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 32px;
+            align-items: start;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 36px;
+            margin-top: 60px;
+        }
+        .comment-form {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .comment-form input,
+        .comment-form textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: var(--text);
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            border-color: var(--primary-light);
+        }
+        .comment-form textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        .comment-form button {
+            align-self: flex-start;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 24px;
+            padding: 10px 28px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .comment-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(109, 40, 217, 0.3);
+        }
+        .comment-list {
+            max-height: 520px;
+            overflow-y: auto;
+            padding-right: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .comment-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+        }
+        .comment-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 16px;
+            transition: background 0.2s;
+        }
+        .comment-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .comment-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            font-weight: 700;
+        }
+        .comment-username {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .comment-tags {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .comment-tags .tag {
+            font-size: 11px;
+            border-radius: 12px;
+            padding: 2px 10px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-text {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .comment-actions {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .comment-actions span {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.2s;
+        }
+        .comment-actions span:hover {
+            color: var(--primary-light);
+        }
+        .comment-more {
+            text-align: center;
+            padding: 12px 0 4px;
+            font-size: 14px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        /* ---------- 页脚 ---------- */
+        .site-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 32px 0;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-light);
+            position: relative;
+            z-index: 1;
+            background: rgba(11, 15, 25, 0.6);
+        }
+        .site-footer a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+        .site-footer .disclaimer {
+            font-size: 12px;
+            color: rgba(156, 163, 175, 0.6);
+            margin-top: 8px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 1024px) {
+            .banner-content {
+                flex-direction: column;
+                gap: 24px;
+            }
+            .banner {
+                height: auto;
+                min-height: 600px;
+                padding-bottom: 60px;
+            }
+            .banner-left,
+            .banner-right {
+                max-width: 100%;
+            }
+            .monitor-window {
+                max-width: 480px;
+                margin: 0 auto;
+            }
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 640px) {
+            .nav-menu {
+                gap: 16px;
+            }
+            .nav-menu a {
+                font-size: 13px;
+            }
+            .banner-left h1 {
+                font-size: 30px;
+            }
+            .advantage-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .monitor-body {
+                flex-direction: column;
+                align-items: center;
+            }
+            .monitor-col-left,
+            .monitor-col-right {
+                flex: none;
+                width: 100%;
+                flex-direction: row;
+                justify-content: center;
+            }
+            .monitor-col-right {
+                flex-wrap: wrap;
+            }
+            .faq-question {
+                font-size: 15px;
+            }
+            .faq-answer {
+                padding-left: 24px;
+            }
+            .section-title h2 {
+                font-size: 26px;
+            }
+            section {
+                padding: 50px 0;
+            }
+            .banner-btns {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+    <div id="scroll-progress"></div>
+    <!-- ========== 顶部导航栏 ========== -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a class="nav-logo" href="#">
+                <div class="nav-logo-icon">司</div>
+                <span class="nav-logo-text">司机社git</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#section-advantage">核心优势</a></li>
+                <li><a href="#section-video">精选视频</a></li>
+                <li><a href="#section-news">相关资讯</a></li>
+                <li><a href="#section-faq">常见问题</a></li>
+                <li><a href="#section-comment">评论</a></li>
+            </ul>
+        </div>
+    </header>
+    <!-- ========== 首屏 Banner ========== -->
+    <section class="banner" id="banner">
+        <div class="banner-content container">
+            <div class="banner-left">
+                <div class="banner-tag"><span class="arrow">→</span> 全网影视资源聚合</div>
+                <h1>司机社git<br>追剧不等待</h1>
+                <p class="subtitle">海量高分剧集免费看，全新剧情解析每日更新<br>高清画质 + 极速播放 + 无广告打扰</p>
+                <div class="banner-tags">
+                    <span>🔥 热门独播</span>
+                    <span>🎬 经典老片</span>
+                    <span>✨ 4K修复</span>
+                </div>
+                <div class="banner-btns">
+                    <a href="#section-video" class="btn-primary">立即观看</a>
+                    <a href="#section-advantage" class="btn-secondary">了解我们</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <div class="monitor-window">
+                    <div class="monitor-topbar">
+                        <div class="monitor-dot"></div>
+                        <div class="monitor-dot"></div>
+                        <div class="monitor-dot"></div>
+                        <div class="monitor-address">https://www.sjgit.example</div>
+                    </div>
+                    <div class="monitor-body">
+                        <div class="monitor-col-left">
+                            <div class="app-icon">司</div>
+                            <div class="app-name">司机社<br>git</div>
+                        </div>
+                        <div class="monitor-col-mid">
+                            <svg viewBox="0 0 100 100">
+                                <defs>
+                                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#8B5CF6"/>
+                                        <stop offset="100%" stop-color="#DB2777"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="50" cy="50" r="38" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="none"/>
+                                <circle cx="50" cy="50" r="38" stroke="url(#ringGrad)" stroke-width="8" fill="none"
+                                    stroke-dasharray="238.8" stroke-dashoffset="71.64" stroke-linecap="round">
+                                    <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="12s" repeatCount="indefinite"/>
+                                </circle>
+                            </svg>
+                            <span class="monitor-mid-label">播放热度 78%</span>
+                        </div>
+                        <div class="monitor-col-right">
+                            <div class="monitor-data-item">
+                                <span class="monitor-data-label">剧集</span>
+                                <span class="monitor-data-value">12.4<small>K</small></span>
+                            </div>
+                            <div class="monitor-data-item">
+                                <span class="monitor-data-label">用户</span>
+                                <span class="monitor-data-value">8.2<small>M</small></span>
+                            </div>
+                            <div class="monitor-data-item">
+                                <span class="monitor-data-label">更新</span>
+                                <span class="monitor-data-value">99<small>+</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 核心优势 ========== -->
+    <section id="section-advantage">
+        <div class="container">
+            <div class="section-title">
+                <h2>为什么选择司机社git</h2>
+                <p>六大核心优势，只为更好的观影体验</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="advantage-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">⚡</div>
+                    <div class="advantage-title">极速加载</div>
+                    <div class="advantage-desc">得益于自研CDN加速引擎，无论身处何地，视频播放零等待，拖拽秒开无缓冲。</div>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🎨</div>
+                    <div class="advantage-title">高清画质</div>
+                    <div class="advantage-desc">支持4K HDR、杜比视界等多重画质标准，为每一帧画面注入影院级质感。</div>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🔒</div>
+                    <div class="advantage-title">安全纯净</div>
+                    <div class="advantage-desc">严格过滤恶意广告与弹窗，无跟踪器收集数据，隐私安全一手掌握。</div>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">📚</div>
+                    <div class="advantage-title">深度解析</div>
+                    <div class="advantage-desc">专业编辑团队撰写剧情伏笔、人物关系图谱与原著对比，追剧不走弯路。</div>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🌍</div>
+                    <div class="advantage-title">多端同步</div>
+                    <div class="advantage-desc">网页、手机、平板、智能电视全平台覆盖，收藏与播放进度云端实时同步。</div>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">👥</div>
+                    <div class="advantage-title">社区氛围</div>
+                    <div class="advantage-desc">热热闹闹的追剧评论区，和大家一起讨论剧情、分享感悟，追剧不孤单。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 精选视频 ========== -->
+    <section id="section-video">
+        <div class="container">
+            <div class="section-title">
+                <h2><span style="color:var(--primary-light)">精选</span>视频推荐</h2>
+                <p>编辑精选 · 口碑炸裂 · 每日更新</p>
+            </div>
+            <div class="video-grid" id="videoGrid">
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#667EEA,#764BA2)">
+                        <div class="category-tag">🎭 悬疑</div>
+                        <div class="play-btn">▶</div>
+                        <div class="video-duration">45:20</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">迷雾之城的秘密</h3>
+                        <p class="video-desc">一座看似平静的小城，接连发生离奇失踪事件，刑警队长抽丝剥茧发现背后令人震惊的真想。</p>
+                        <div class="video-meta">
+                            <span>👁 12.3万</span>
+                            <span>👍 8921</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">热门</span>
+                            <span class="tag">悬疑</span>
+                            <span class="tag">国产</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#11998E,#38EF7D)">
+                        <div class="category-tag">🚀 科幻</div>
+                        <div class="play-btn">▶</div>
+                        <div class="video-duration">52:10</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">星际漫游者</h3>
+                        <p class="video-desc">在遥远的未来，人类飞船意外坠入未知星系，船员们必须联合外星种族才能逃出生天。</p>
+                        <div class="video-meta">
+                            <span>👁 8.7万</span>
+                            <span>👍 6210</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">科幻霸榜</span>
+                            <span class="tag">美剧</span>
+                            <span class="tag">高燃</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#F2994A,#F2C94C)">
+                        <div class="category-tag">💕 爱情</div>
+                        <div class="play-btn">▶</div>
+                        <div class="video-duration">46:33</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">时光遇见你</h3>
+                        <p class="video-desc">一次偶然的时空错位，让身处不同年代的两个人相遇，他们的爱能否跨越时间界限。</p>
+                        <div class="video-meta">
+                            <span>👁 18.2万</span>
+                            <span>👍 1.2万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">甜度爆表</span>
+                            <span class="tag">恋爱</span>
+                            <span class="tag">奇幻</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#2C3E50,#4CA1AF)">
+                        <div class="category-tag">🕵️ 犯罪</div>
+                        <div class="play-btn">▶</div>
+                        <div class="video-duration">58:05</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">暗夜追凶</h3>
+                        <p class="video-desc">资深刑警与天才犯罪心理学家联手，追捕一个连环杀手，却在交锋中发现更可怕的真相。</p>
+                        <div class="video-meta">
+                            <span>👁 9.8万</span>
+                            <span>👍 7350</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag">推理</span>
+                            <span class="tag">惊悚</span>
+                            <span class="tag-video">神作</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#D4145A,#F64D8A)">
+                        <div class="category-tag">🌸 古装</div>
+                        <div class="play-btn">▶</div>
+                        <div class="video-duration">49:42</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">长安夜未央</h3>
+                        <p class="video-desc">盛唐长安，一桩离奇命案打破了太平盛世的表象，大理寺少卿与神秘少女携手调查。</p>
+                        <div class="video-meta">
+                            <span>👁 6.4万</span>
+                            <span>👍 4530</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">热播</span>
+                            <span class="tag">古装</span>
+                            <span class="tag">权谋</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#141E30,#243B55)">
+                        <div class="category-tag">🔮 奇幻</div>
+                        <div class="play-btn">▶</div>
+                        <div class="video-duration">44:18</div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">神奇图书馆</h3>
+                        <p class="video-desc">午夜时分，图书馆里的书籍全都活了过来！少女管理员与书灵们一同守护知识的秘密。</p>
+                        <div class="video-meta">
+                            <span>👁 15.6万</span>
+                            <span>👍 1.1万</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">必看</span>
+                            <span class="tag">动画</span>
+                            <span class="tag">治愈</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 相关资讯 ========== -->
+    <section id="section-news">
+        <div class="container">
+            <div class="section-title">
+                <h2>相关资讯</h2>
+                <p>影视圈热点·幕后故事·行业观察</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="news-grid" id="newsGrid">
+                <!-- 资讯卡片将由 JS 动态生成日期和倒序 -->
+                <div class="news-card">
+                    <div class="news-date" data-date="1">-</div>
+                    <h3 class="news-title">2026年春季档剧集口碑榜出炉，这些剧你看了吗？</h3>
+                    <p class="news-excerpt">随着春档剧集陆续收官，各大平台口碑评分新鲜出炉。多部黑马逆袭，人气与实力兼备，来看看你追的剧是否上榜。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date" data-date="2">-</div>
+                    <h3 class="news-title">导演亲解经典场景拍摄幕后，一个镜头竟暗藏玄机</h3>
+                    <p class="news-excerpt">近期有导演在采访中揭秘了作品中的名场面是如何拍出来的，从运镜到道具处处是巧思，让人大呼意料之外。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date" data-date="3">-</div>
+                    <h3 class="news-title">改变自原著的5大差异盘点，书粉直呼太懂我了</h3>
+                    <p class="news-excerpt">热门改编剧与原著的差异一直是讨论热点，编辑部整理了近期改编剧中最受关注的几处改动，好评如潮。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date" data-date="4">-</div>
+                    <h3 class="news-title">演员片场趣事合集：有人笑场有人走心太深</h3>
+                    <p class="news-excerpt">从NG花絮到剧组日常，这些小花絮让人看到荧幕背后真实的一面。哪个片段让你嘴角上扬？</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date" data-date="5">-</div>
+                    <h3 class="news-title">科幻IP影视化浪潮下，观众真正想要的是什么？</h3>
+                    <p class="news-excerpt">从《三体》到《流浪地球》，国产科幻影视的崛起有目共睹。观众究竟在意特效还是故事？一文解读。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date" data-date="6">-</div>
+                    <h3 class="news-title">2026下半年最期待剧单，这五部已锁定爆款预定</h3>
+                    <p class="news-excerpt">年度剧集前瞻来了！制作班底、演员阵容、原著IP，多方信息全面分析，告诉你哪些剧值得提前蹲守。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 常见问题 FAQ ========== -->
+    <section id="section-faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>热门剧集冷知识</h2>
+                <p>关于影视剧你可能有这些疑问</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="faq-list" id="faqList">
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        <i class="fa-solid fa-film"></i>
+                        <span>《肖申克的救赎》中安迪越狱时爬过的下水道在现实中真有那么长吗？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>电影中安迪爬过的排污管道长约500码（约457米），这是剧情需要设置的夸张长度。</li>
+                            <li>现实中的肖申克监狱取景地俄亥俄州立惩教所，并没有如此长的排污管道。</li>
+                            <li>拍摄时剧组搭建了约30米长的管道布景，其余部分通过特效完成。</li>
+                            <li>安迪爬行时满脸污物的画面，是剧组用巧克力糖浆混合木炭粉调制的道具污物。</li>
+                            <li>这个名场面成为影史经典，但实际拍摄只用了不到两天时间。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fa-solid fa-masks-theater"></i>
+                        <span>《霸王别姬》里程蝶衣的扮演者张国荣是如何入戏的？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>张国荣提前半年到北京学习京剧，专门拜师京剧表演艺术家张曼玲。</li>
+                            <li>他在片场全程用京剧手势和眼神交流，即使不拍摄时也保持程蝶衣的状态。</li>
+                            <li>有一场戏中，张国荣因入戏太深，戏服被汗水浸透仍浑然不觉。</li>
+                            <li>导演陈凯歌回忆，张国荣在拍摄时几乎不需要NG，很多场景一条过。</li>
+                            <li>杀青后张国荣用了很长时间才从程蝶衣的角色中走出来。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fa-solid fa-running"></i>
+                        <span>《阿甘正传》中阿甘跑步穿越美国的场景拍摄了多少天？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>阿甘跑步穿越美国的经典镜头实际拍摄了约5天。</li>
+                            <li>剧组在美国多地取景，包括加州、亚利桑那州、犹他州等。</li>
+                            <li>汤姆·汉克斯在拍摄期间每天跑步约20公里，保持了极好的体能。</li>
+                            <li>为了表现阿甘的长发和胡须，化妆师每天花2小时做造型。</li>
+                            <li>这场跑步戏后来成为无数电影致敬的经典励志场面。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>《泰坦尼克号》中Rose的原型人物是否真实存在？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>Rose的角色是虚构的，但导演詹姆斯·卡梅隆参考了多位真实历史人物。</li>
+                            <li>其中有一位叫Beatrice Wood的美国艺术家，她的经历与Rose有相似之处。</li>
+                            <li>电影中Rose的未婚夫卡尔是虚构角色，但代表了当时上层社会的利益婚姻。</li>
+                            <li>卡梅隆曾表示，Rose是那个时代许多女性命运的集合体。</li>
+                            <li>泰坦尼克号沉没事件中确实有一名女性幸存者叫Elsie Bowerman，但事迹与Rose不同。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fa-solid fa-spinner"></i>
+                        <span>《盗梦空间》中陀螺最后到底有没有停？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>诺兰导演故意让陀螺在旋转中结束，给观众留下开放式结局。</li>
+                            <li>电影结尾柯布选择了忽略陀螺，转身走向家人，这被视为他放弃验证现实。</li>
+                            <li>诺兰在采访中表示，他故意不给出明确答案，让观众自己决定。</li>
+                            <li>一个流行理论是，柯布其实还在梦境中，陀螺将永远旋转。</li>
+                            <li>另一个理论认为，柯布的图腾其实是戒指，陀螺只是干扰项。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>《三体》影视化改编中哪些设定与原著差异最大？</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>电视剧版《三体》中，汪淼的人物故事线有所扩充，增加了更多家庭戏份。</li>
+                            <li>电影版（未上映）曾传出将古筝行动改动过大的争议。</li>
+                            <li>动画版《三体》对罗辑的塑造与原著存在一定偏差。</li>
+                            <li>腾讯剧版尽量保留了原著中的物理和哲学讨论，但简化了部分技术细节。</li>
+                            <li>剧版ETO组织（地球三体组织）的呈现更立体，增加了部分原创角色互动。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 评论留言模块 ========== -->
+    <section id="section-comment">
+        <div class="container">
+            <div class="section-title">
+                <h2>追剧评论</h2>
+                <p>听听大家怎么说</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="comment-wrapper">
+                <!-- 左侧发布留言表单 -->
+                <div class="comment-form">
+                    <input type="text" placeholder="你的昵称" maxlength="20">
+                    <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                    <button type="button">↑ 发布留言</button>
+                </div>
+                <!-- 右侧历史评论滚动列表 -->
+                <div class="comment-list" id="commentList">
+                    <!-- JS 动态生成 50 条评论 -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 页脚版权 ========== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 司机社git · 本网站所有内容仅用于技术交流与学习</p>
+            <p class="disclaimer">免责声明：本站所有视频素材均来自网络公开资源，仅提供信息索引服务，不存储任何内容。如有版权疑问请联系我们。</p>
+        </div>
+    </footer>
+    <!-- JSON-LD 结构化数据 -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "《肖申克的救赎》中安迪越狱时爬过的下水道在现实中真有那么长吗？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "电影中约500码（457米）为剧情夸张，实际拍摄仅搭建30米布景，其余用特效完成，道具污物由巧克力糖浆混合木炭粉制成。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《霸王别姬》里程蝶衣的扮演者张国荣是如何入戏的？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "张国荣提前半年拜师京剧表演艺术家张曼玲学习京剧，片场全程保持程蝶衣状态，导演陈凯歌称其几乎不需NG，杀青后长时间未能走出角色。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《阿甘正传》中阿甘跑步穿越美国的场景拍摄了多少天？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "跑步穿越美国的镜头实际拍摄约5天，汤姆·汉克斯每天跑步约20公里，化妆师每日花费2小时做发型与胡须造型。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《泰坦尼克号》中Rose的原型人物是否真实存在？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Rose是虚构角色，但参考了美国艺术家Beatrice Wood等真实人物，代表那个时代女性命运的集合体。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《盗梦空间》中陀螺最后到底有没有停？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "诺兰故意拍摄开放结局没有让陀螺停下，他本人拒绝给出明确答案，观众自行决定真相。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《三体》影视化改编中哪些设定与原著差异最大？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "电视剧版扩充了汪淼人物线，动画版对罗辑塑造有偏差，剧版ETO组织更立体并增加原创角色互动。"
+                }
+            }]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "司机社git精选视频合集",
+            "description": "包含悬疑、科幻、爱情、犯罪、古装、奇幻等多类型精选剧集，每日更新。",
+            "thumbnailUrl": "https://www.sjgit.example/thumbnail.jpg",
+            "uploadDate": "2026-03-25",
+            "contentUrl": "https://www.sjgit.example/video"
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "name": "2026年春季档剧集口碑榜出炉",
+            "headline": "2026年春季档剧集口碑榜出炉，这些剧你看了吗？",
+            "datePublished": "2026-03-25",
+            "dateModified": "2026-03-25",
+            "author": {
+                "@type": "Organization",
+                "name": "司机社git编辑部"
+            }
+        }
+    </script>
+    <!-- 主交互脚本 -->
+    <script>
+        'use strict';
+        /* ========== 粒子背景 ========== */
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let w, h;
+        function resizeCanvas() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        // 根据屏幕宽度决定粒子数量（移动端少一些）
+        const count = w < 640 ? 20 : 50;
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                r: Math.random() * 2 + 1,
+                o: Math.random() * 0.4 + 0.2
+            });
+        }
+        function drawParticles() {
+            ctx.clearRect(0, 0, w, h);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0) p.x = w;
+                if (p.x > w) p.x = 0;
+                if (p.y < 0) p.y = h;
+                if (p.y > h) p.y = 0;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(139,92,246,${p.o})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+        /* ========== 滚动进度条 ========== */
+        const progressBar = document.getElementById('scroll-progress');
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            progressBar.style.width = progress + '%';
+            if (scrollTop > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        /* ========== 资讯日期生成（2026年近90天） ========== */
+        const newsDates = document.querySelectorAll('[data-date]');
+        // 模拟当前时间为2026年3月25日，生成近90天日期
+        const baseDate = new Date(2026, 2, 25); // 2026-03-25
+        const generatedDates = [];
+        for (let i = 0; i < 6; i++) {
+            const d = new Date(baseDate);
+            d.setDate(d.getDate() - Math.floor(Math.random() * 90));
+            generatedDates.push(d);
+        }
+        generatedDates.sort((a, b) => b - a); // 降序
+        newsDates.forEach((el, idx) => {
+            const d = generatedDates[idx];
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            el.textContent = `${y}-${m}-${day}`;
+        });
+        /* ========== FAQ 手风琴 ========== */
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                if (item.classList.contains('active')) {
+                    // 如果点击的是已展开的，关闭它
+                    item.classList.remove('active');
+                    return;
+                }
+                // 关闭其他所有
+                faqItems.forEach(i => i.classList.remove('active'));
+                // 展开当前
+                item.classList.add('active');
+            });
+        });
+        /* ========== 评论列表动态生成 ========== */
+        // 评论数据池
+        const usernames = ['追剧小松鼠', '月下独酌', '星河滚烫', '一只柚柚子', '深夜放映员', '半盏流年', '清风徐来', '奶油泡芙',
+            '旧巷清风', '桃桃乌龙', '云端漫步', '慵懒的猫', '奶油小方', '南风知我意', '日落收藏家', '海盐焦糖',
+            '芋泥啵啵', '山野入梦', '橘里橘气', '阿屿', '苏打气泡水', '薄荷微凉', '晚风吻尽', '朝朝暮暮',
+            '浅夏安然', '柠檬不酸', '茶蘼花开', '浮生若梦', '知了', '半糖主义', '小熊软糖', '春日部防卫队',
+            '小岛西岸', '暮色森林', '青柠味', '宇宙飞船', '波波奶茶', '一颗奶糖', '云端之上', '风止意难平',
+            '林间鹿', '雾里看花', '折耳兔', '樱花落', '酱酱酿酿', '咕咕鸡', '电量不足', '夜航星',
+            '拾光者', '半夏微凉'
+        ];
+        const commentTags = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+        const dramaList = ['《繁花》', '《漫长的季节》', '《狂飙》', '《三体》', '《去有风的地方》', '《不完美受害人》',
+            '《尘封十三载》', '《梦中的那片海》', '《显微镜下的大明》', '《欢颜》', '《爱情而已》', '《云襄传》'
+        ];
+        const commentTemplates = [
+            (d) => `最近熬夜追完${d}，演员演技全员在线。司机社git的画质太舒服了，全程无广告打扰，推荐给朋友了！`,
+            (d) => `${d}第${Math.floor(Math.random()*30+5)}集那个场景看哭了，导演镜头语言太强了。下载下来通勤路上二刷，依然震撼。`,
+            (d) => `司机社git更新的${d}中字配音都很棒，剧本扎实每个角色都立得住。连看六集停不下来，求快加更！`,
+            (d) => `本来对${d}没抱期待，结果真香了。每集结尾都留钩子根本停不下来，司机社git的推荐很准。`,
+            (d) => `${d}追完意犹未尽，服化道细节满分，主角CP感太强了。求司机社git快点上新相关剧情解析！`,
+            (d) => `刚看完${d}大结局，结局反转让人始料未及。背景音乐一响鸡皮疙瘩就起来，值得二刷的佳作。`,
+            (d) => `在司机社git看了${d}的4K修复版，画面太舒服了，小时候的回忆又回来了。好评！`,
+            (d) => `${d}中那段对话写得真好，演员台词功力太强了。司机社git的字幕翻译也非常到位，赞一个。`,
+            (d) => `朋友推荐我来司机社git看${d}，果然名不虚传。希望平台继续引进更多优秀剧集，期待上新！`,
+            (d) => `${d}的结局处理得真高级，不落俗套。司机社git的评论区大神也好多，看了分析豁然开朗。`
+        ];
+        function randomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        // 生成50条评论数据
+        function generateComments() {
+            const comments = [];
+            const now = new Date('2026-03-25T20:00:00');
+            for (let i = 0; i < 50; i++) {
+                const username = usernames[i] || `剧迷_${i}`;
+                const tag = commentTags[randomInt(0, commentTags.length - 1)];
+                const text = commentTemplates[randomInt(0, commentTemplates.length - 1)](dramaList[randomInt(0, dramaList.length - 1)]);
+                // 随机近30天时间
+                const d = new Date(now);
+                d.setMinutes(d.getMinutes() - Math.floor(Math.random() * 30 * 24 * 60));
+                comments.push({ username, tag, text, time: d });
+            }
+            // 按时间降序排列
+            comments.sort((a, b) => b.time - a.time);
+            return comments;
+        }
+        const comments = generateComments();
+        const commentList = document.getElementById('commentList');
+        const avatars = ['🐱', '🐶', '🦊', '🐼', '🐨', '🐯', '🦁', '🐸', '🐰', '🦄', '🐷', '🐹'];
+        comments.forEach((c, idx) => {
+            const card = document.createElement('div');
+            card.className = 'comment-card';
+            const dateStr = `${c.time.getMonth()+1}月${c.time.getDate()}日 ${String(c.time.getHours()).padStart(2,'0')}:${String(c.time.getMinutes()).padStart(2,'0')}`;
+            card.innerHTML = `
+                <div class="comment-header">
+                    <div class="comment-user">
+                        <div class="comment-avatar">${avatars[idx % avatars.length]}</div>
+                        <span class="comment-username">${c.username}</span>
+                    </div>
+                    <span class="comment-time">${dateStr}</span>
+                </div>
+                <div class="comment-tags">
+                    <span class="tag">${c.tag}</span>
+                </div>
+                <p class="comment-text">${c.text}</p>
+                <div class="comment-actions">
+                    <span>回复</span>
+                    <span>👍 ${randomInt(0, 999)}</span>
+                    <span>💬 ${randomInt(0, 50)}</span>
+                </div>
+            `;
+            commentList.appendChild(card);
+        });
+        // 底部"滑动查看更多"提示
+        const more = document.createElement('div');
+        more.className = 'comment-more';
+        more.innerHTML = `<span>向下滑动查看更多留言</span> <span>↓</span>`;
+        commentList.appendChild(more);
+        /* ========== 淡入动画 ========== */
+        const fadeEls = document.querySelectorAll('section .container');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 50);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        fadeEls.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
